@@ -53,6 +53,10 @@
         const getData = document.getElementById("get");
 
 
+        auth.onAuthStateChanged(user => { if (!user) {
+            window.location.href = "login.html"; }});
+
+
         push.addEventListener('click', async function (event) {
 
             try {
