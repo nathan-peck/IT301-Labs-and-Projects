@@ -63,6 +63,7 @@ nav{
     border-radius: 5px;
     border: 1px solid var(--border-color);
     background-color: var(--card-color);
+    color: var(--text-color);
     font-family: inherit;
     resize: vertical;
 }
