@@ -55,6 +55,13 @@ input::placeholder{
     right: 7px;
 }
 
+@media (max-width: 500px) {
+  #theme-button {
+    position: static; /* Returns to normal flex flow on small screens */
+    margin-left: 8px;
+  }
+}
+
 button{
     border-radius: 5px;
     border: 1px solid var(--button-border-color);
