@@ -8,27 +8,41 @@
 </head>
 <body>
     <header>
-        <div class="header-row">
-            <h1>
-                Dear Diary...
-            </h1>
+        <nav>
+            <input type="text" id="search" placeholder="Search">
             <button type="button" id="theme-button">
                 Change Theme
             </button>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="new_entry.html">Create New Entry</a></li>
-                <li><a href="#">View Existing Entry</a></li>
-            </ul>
         </nav>
-        <h3>
+        <h1>
+            Dear Diary...
+        </h1>
+        <br>
+        <h2>
             Welcome to my diary and journaling app!
-        </h3>
+        </h2>
     </header>
 
     <main>
-        
+        <p>
+            Create New Entry:
+        </p>
+        <div id="entry-box">
+            <textarea id="new-entry"></textarea>
+            <button type="button" id="save-entry-button">Save Entry</button>
+        </div>
+        <br>
+
+        <p>
+            View or Edit Previous Entries:
+        </p>
+        <div id="prev-projects">
+            <article>
+                <p class="date">12/3/2026</p>
+            </article>
+            <article></article>
+            <article></article>
+        </div>
     </main>
 
     <footer>
@@ -37,5 +51,14 @@
             <!-- Nonsense copyright but it's funny -->
         </p>
     </footer>
+
+
+
+
+    <script>
+        // document.documentElement.setAttribute("data-theme", "parchment");
+        // document.documentElement.setAttribute("data-theme", "pastel");
+    </script>
+
 </body>
 </html>
