@@ -38,6 +38,10 @@ nav{
     width: 9vw;
 }
 
+input::placeholder{
+    color: var(--text-color);
+}
+
 #search{
     border-radius: 5px;
     border: 1px solid var(--border-color);
