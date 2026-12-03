@@ -25,11 +25,30 @@
 
     <main>
         <p>
-            Create New Entry:
+            Create New Basic Entry:
         </p>
-        <div id="entry-box">
+        <div class="entry-box">
             <textarea id="new-entry"></textarea>
-            <button type="button" id="save-entry-button">Save Entry</button>
+            <button type="button" id="save-entry-button" class="entry-button">Save Entry</button>
+        </div>
+        <br>
+
+        <p>
+            Create New Advanced Entry:
+            <ul>
+                <li>
+                    Give your entry a unique title
+                </li>
+                <li>
+                    Rate your day on scale from 1 to 5
+                </li>
+                <li>
+                    Add emotion tags to capture the feel of the day
+                </li>
+            </ul>
+        </p>
+        <div class="entry-box">
+            <button type="button" id="create-entry-button" class="entry-button">Create Entry</button>
         </div>
         <br>
 
@@ -52,8 +71,12 @@
         </p>
     </footer>
 
-
-
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <!-- Connects page to Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <!-- Gives add, get, update, delete -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <!-- Handles user login -->
 
     <script>
         // document.documentElement.setAttribute("data-theme", "parchment");
