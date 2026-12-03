@@ -59,7 +59,7 @@ button{
     margin: 0px 5px 0px 0px;
 }
 
-#entry-box{
+.entry-box{
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -79,20 +79,13 @@ button{
     resize: vertical;
 }
 
-#save-entry-button{
+.entry-button{
     min-height: 25px;
-    width: 100px;
+    min-width: 100px;
 }
 
 ul{
     padding: 0px 0px 0px 40px;
-}
-
-#create-entry-button{
-    min-height: 25px;
-    /*
-    Make this centered with flexbox
-    */
 }
 
 #prev-projects{
