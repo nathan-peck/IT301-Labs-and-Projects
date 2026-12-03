@@ -25,29 +25,34 @@
 }
 
 nav{
+    position: relative;
     background: #00000050;
     min-height: 50px;
     padding: 10px 2px 10px 2px;
     display: flex;
-    justify-content: space-between;
-    gap: 10px;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-}
-
-#spacer{
-    width: 9vw;
-}
-
-input::placeholder{
-    color: var(--text-color);
 }
 
 #search{
     border-radius: 5px;
     border: 1px solid var(--border-color);
     background-color: var(--card-color);
+    min-height: 30px;
     min-width: 250px;
     margin: 0px auto 0px auto;
+}
+
+input::placeholder{
+    color: var(--text-color);
+}
+
+#theme-button {
+    position: absolute;
+    min-height: 30px;
+    padding: 5px;
+    right: 7px;
 }
 
 button{
@@ -55,12 +60,6 @@ button{
     border: 1px solid var(--button-border-color);
     background-color: var(--card-color);
     color: var(--text-color);
-}
-
-#theme-button {
-    height: 30px;
-    padding: 5px;
-    margin: 0px 5px 0px 0px;
 }
 
 .entry-box{
