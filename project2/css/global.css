@@ -78,6 +78,7 @@ button{
     background-color: var(--card-color);
     color: var(--text-color);
     min-height: 25px;
+    padding: 5px;
 }
 
 .entry-box{
