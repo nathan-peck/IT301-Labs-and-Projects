@@ -77,6 +77,7 @@ button{
     border: 1px solid var(--button-border-color);
     background-color: var(--card-color);
     color: var(--text-color);
+    min-height: 25px;
 }
 
 .entry-box{
@@ -100,7 +101,6 @@ button{
 }
 
 .entry-button{
-    min-height: 25px;
     min-width: 100px;
 }
 
@@ -156,5 +156,9 @@ h3{
 }
 
 p{
+    margin: 5px;
+}
+
+form{
     margin: 5px;
 }
