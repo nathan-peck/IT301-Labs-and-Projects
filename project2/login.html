@@ -73,6 +73,25 @@
         const password= document.getElementById("password");
         const login = document.getElementById("login");
         const message = document.getElementById("message");
+
+        login.addEventListener("click", async () => {
+            try {
+                const cleanUsername = username.value.trim().toLowerCase();
+                const fakeEmail = `${cleanUsername}@myapp.local`;
+
+                const cred = await auth.signInWithEmailAndPassword(fakeEmail, password.value);
+                const uid = cred.user.uid;
+
+                const userDoc = await db.collection("users").doc(uid).get();
+
+                if (userDoc.exists) {
+                    window.location.href = "index.html";
+                }
+            }
+            catch (error) {
+                message.textContent = "Login failed. Check your details.";
+            }
+        });
     </script>
 </body>
 </html>
