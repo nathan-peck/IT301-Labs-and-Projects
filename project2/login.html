@@ -9,7 +9,9 @@
 <body>
     <header>
         <nav>
-
+            <button type="button" id="theme-button">
+                Change Theme
+            </button>
         </nav>
         <h1>
             Dear Diary...
@@ -25,6 +27,27 @@
         <p>
             Log In:
         </p>
+        <form>
+            <label for="username">
+                Username:
+            </label>
+            <input type="text" id="username">
+            <br><br>
+
+            <label for="password">
+                Password:
+            </label>
+            <input type="password" id="password">
+            <br><br>
+
+            <button type="button" id="login">
+                Log In
+            </button>
+
+            <p id="message">
+
+            </p>
+        </form>
     </main>
 
     <footer>
@@ -33,5 +56,50 @@
             <!-- Nonsense copyright but it's funny -->
         </p>
     </footer>
+
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <!-- Connects page to Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <!-- Gives add, get, update, delete -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <!-- Handles user login -->
+    <script src="javascript/global.js"></script>
+    <!-- Custom global Javascript -->
+
+    <script>
+        //Handle log-in
+        const username = document.getElementById("username");
+        const password= document.getElementById("password");
+        const login = document.getElementById("login");
+        const message = document.getElementById("message");
+
+        login.addEventListener("click", async () => {
+            try {
+                const cleanUsername = username.value.trim().toLowerCase();
+                const fakeEmail = `${cleanUsername}@myapp.local`;
+
+                const cred = await auth.signInWithEmailAndPassword(fakeEmail, password.value);
+                const uid = cred.user.uid;
+
+                const userDoc = await db.collection("users").doc(uid).get();
+
+                if (userDoc.exists) {
+                    window.location.href = "index.html";
+                }
+                else {
+                    await auth.signOut();
+                    message.innerHTML = 'Account profile not found. <a href="new_user.html">Create a new account</a>.';
+                }
+            }
+            catch (error) {
+                if (error.code === "auth/user-not-found" || error.code === "auth/invalid-credential") {
+                    message.innerHTML = 'Login failed. Check your details or <a href="new_user.html">create a new account</a>.';
+                } else {
+                    message.textContent = "Login failed. Check your details.";
+                }
+            }
+        });
+    </script>
 </body>
 </html>
