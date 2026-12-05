@@ -87,9 +87,17 @@
                 if (userDoc.exists) {
                     window.location.href = "index.html";
                 }
+                else {
+                    await auth.signOut();
+                    message.innerHTML = 'Account profile not found. <a href="new_user.html">Create a new account</a>.';
+                }
             }
             catch (error) {
-                message.textContent = "Login failed. Check your details.";
+                if (error.code === "auth/user-not-found" || error.code === "auth/invalid-credential") {
+                    message.innerHTML = 'Login failed. Check your details or <a href="new_user.html">create a new account</a>.';
+                } else {
+                    message.textContent = "Login failed. Check your details.";
+                }
             }
         });
     </script>
