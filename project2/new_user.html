@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project 2: Login Page</title>
+    <title>Project 2: New User Page</title>
     <link rel="stylesheet" href="css\global.css">
 </head>
 <body>
@@ -71,8 +71,45 @@
         //Handle account creation
         const username = document.getElementById("username");
         const password= document.getElementById("password");
-        const login = document.getElementById("login");
+        const createAccount = document.getElementById("create-account");
         const message = document.getElementById("message");
+
+        createAccount.addEventListener("click", async () => {
+            try {
+                const cleanUsername = username.value.trim().toLowerCase();
+                
+                // Basic validation before hitting Firebase
+                if (!cleanUsername) {
+                    message.textContent = "Please enter a username.";
+                    return;
+                }
+
+                const fakeEmail = `${cleanUsername}@myapp.local`;
+
+                // 1. Create the user in Firebase Authentication (this also signs them in)
+                const cred = await auth.createUserWithEmailAndPassword(fakeEmail, password.value);
+                const uid = cred.user.uid;
+
+                // 2. Create their matching profile document in the Firestore "users" collection
+                await db.collection("users").doc(uid).set({
+                    username: cleanUsername,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                // 3. Redirect to index.html now that both Auth and Firestore records exist
+                window.location.href = "index.html";
+            }
+            catch (error) {
+                // Give helpful feedback for common Firebase signup errors
+                if (error.code === "auth/email-already-in-use") {
+                    message.textContent = "That username is already taken.";
+                } else if (error.code === "auth/weak-password") {
+                    message.textContent = "Password must be at least 6 characters.";
+                } else {
+                    message.textContent = "Account creation failed. Check your details.";
+                }
+            }
+        });
     </script>
 </body>
 </html>
