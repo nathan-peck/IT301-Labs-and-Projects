@@ -160,6 +160,10 @@ p{
     margin: 5px;
 }
 
+form > p{
+    margin: 0px;
+}
+
 form{
     margin: 5px;
 }
