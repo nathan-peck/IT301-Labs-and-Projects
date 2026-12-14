@@ -107,6 +107,7 @@
                 // 2. Create their matching profile document in the Firestore "users" collection
                 await db.collection("users").doc(uid).set({
                     username: cleanUsername,
+                    uid: uid,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
 
