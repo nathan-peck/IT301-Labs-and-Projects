@@ -62,8 +62,8 @@ input::placeholder {
 }
 
 .theme-dropdown {
-  position: relative;
-  display: inline-block;
+    position: relative;
+    display: inline-block;
 }
 
 #theme-button {
@@ -72,45 +72,64 @@ input::placeholder {
 }
 
 .theme-dropdown {
-  position: absolute;
-  right: 7px;
+    position: absolute;
+    right: 7px;
 }
 
 .dropdown-content {
-  display: none;
-  position: absolute;
-  top: 100%;
-  right: 0;
-  margin-top: 4px;
-  min-width: 140px;
-  background-color: var(--card-color); /* Change to variable based on theme */
-  border: 1px solid var(--border-color); /* Change to variable based on theme */
-  border-radius: 5px;
-  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2); /* Change to variable based on theme */
-  z-index: 10;
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    min-width: 140px;
+    background-color: none;
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0px 8px 16px color-mix(in srgb, var(--shadow-color) 50%, transparent);
+    z-index: 10;
 }
 
 .dropdown-content button {
-  display: block;
-  width: 100%;
-  padding: 8px 12px;
-  text-align: left;
-  border: none;
-  background: none;
-  color: inherit;
-  cursor: pointer;
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    text-align: left;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+#default-theme {  
+    background: white;
+    color: black;
+}
+
+#parchment-theme {
+    background: #cd9d6f;
+    color: #3B220B;
+}
+
+#pastel-theme {
+    background: #FFA6C9;
+    color: #bb1457;
+}
+
+#hacker-theme {
+    background: black;
+    color: #00FF00;
 }
 
 .dropdown-content button:hover {
-  background-color: var(--nav-color);
+    border: 1px solid var(--border-color);
 }
 
 .show {
-  display: block;
+    display: block;
 }
 
 @media (max-width: 500px) {
-  #theme-button {
+    #theme-button {
     position: static;
     margin-left: 8px;
   }
@@ -123,10 +142,6 @@ button {
     color: var(--text-color);
     min-height: 25px;
     padding: 5px;
-}
-
-button:hover {
-    box-shadow: 3px 3px 0 color-mix(in srgb, var(--shadow-color) 50%, transparent);
 }
 
 .entry-box {
@@ -151,6 +166,10 @@ button:hover {
 
 .entry-button {
     min-width: 100px;
+}
+
+.entry-button:hover {
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--shadow-color) 50%, transparent);
 }
 
 ul {
