@@ -24,6 +24,50 @@ const auth = firebase.auth();
 
 
 //Theme Change, add functionality and more colors
+
+const themeBtn = document.getElementById("theme-button");
+const themeMenu = document.getElementById("theme-menu");
+
+themeBtn.addEventListener("click", (event) => {
+  event.stopPropagation(); 
+  themeMenu.classList.toggle("show");
+});
+
+// Closes the menu when clicking anywhere outside the button
+window.addEventListener("click", () => {
+  if (themeMenu.classList.contains("show")) {
+    themeMenu.classList.remove("show");
+  }
+});
+
+// Helper function to update the page and save to localStorage
+function setTheme(themeName) {
+  if (themeName === "default") {
+    // Removes data-theme so the browser falls back to my base :root variables
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.removeItem("theme");
+  } else {
+    document.documentElement.setAttribute("data-theme", themeName);
+    localStorage.setItem("theme", themeName);
+  }
+}
+
+document.getElementById("default-theme").addEventListener("click", () => {
+  setTheme("default");
+});
+
+document.getElementById("parchment-theme").addEventListener("click", () => {
+  setTheme("parchment");
+});
+
+document.getElementById("pastel-theme").addEventListener("click", () => {
+  setTheme("pastel");
+});
+
+document.getElementById("hacker-theme").addEventListener("click", () => {
+  setTheme("hacker");
+});
+
 // document.documentElement.setAttribute("data-theme", "parchment");
 // document.documentElement.setAttribute("data-theme", "pastel");
 // document.documentElement.setAttribute("data-theme", "hacker");

@@ -1,4 +1,4 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -36,7 +36,7 @@
     --button-border-color: color-mix(in srgb, var(--card-color), white 20%);
 }
 
-nav{
+nav {
     position: relative;
     background: var(--nav-color);
     min-height: 50px;
@@ -47,7 +47,7 @@ nav{
     flex-wrap: wrap;
 }
 
-#search{
+#search {
     border-radius: 5px;
     border: 1px solid var(--border-color);
     background-color: var(--card-color);
@@ -56,26 +56,86 @@ nav{
     margin: 0px auto 0px auto;
 }
 
-input::placeholder{
+input::placeholder {
     color: var(--text-color);
     padding-left: 2px;
 }
 
+.theme-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
 #theme-button {
-    position: absolute;
     min-height: 30px;
     padding: 5px;
+}
+
+.theme-dropdown {
+    position: absolute;
     right: 7px;
 }
 
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    min-width: 140px;
+    background-color: none;
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0px 8px 16px color-mix(in srgb, var(--shadow-color) 50%, transparent);
+    z-index: 10;
+}
+
+.dropdown-content button {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    text-align: left;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+#default-theme {  
+    background: white;
+    color: black;
+}
+
+#parchment-theme {
+    background: #cd9d6f;
+    color: #3B220B;
+}
+
+#pastel-theme {
+    background: #FFA6C9;
+    color: #bb1457;
+}
+
+#hacker-theme {
+    background: black;
+    color: #00FF00;
+}
+
+.dropdown-content button:hover {
+    border: 1px solid var(--border-color);
+}
+
+.show {
+    display: block;
+}
+
 @media (max-width: 500px) {
-  #theme-button {
+    #theme-button {
     position: static;
     margin-left: 8px;
   }
 }
 
-button{
+button {
     border-radius: 5px;
     border: 1px solid var(--button-border-color);
     background-color: var(--card-color);
@@ -84,11 +144,7 @@ button{
     padding: 5px;
 }
 
-button:hover{
-    box-shadow: 3px 3px 0 color-mix(in srgb, var(--shadow-color) 50%, transparent);
-}
-
-.entry-box{
+.entry-box {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -97,7 +153,7 @@ button:hover{
     gap: 5px;
 }
 
-#new-entry{
+#new-entry {
     width: 100%;
     min-height: 50px;
     border-radius: 5px;
@@ -108,22 +164,26 @@ button:hover{
     resize: vertical;
 }
 
-.entry-button{
+.entry-button {
     min-width: 100px;
 }
 
-ul{
+.entry-button:hover {
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--shadow-color) 50%, transparent);
+}
+
+ul {
     padding: 0px 0px 0px 40px;
 }
 
-#prev-projects{
+#prev-projects {
     display: flex;
     justify-content: center;
     gap: 15px;
     margin: 30px 5px 5px 5px;
 }
 
-#prev-projects > article{
+#prev-projects > article {
     flex-direction: row;
     min-width: 125px;
     aspect-ratio: 1 / 1.294;
@@ -133,7 +193,7 @@ ul{
     position: relative;
 }
 
-.date{
+.date {
     position: absolute;
     top: 3px;
     right: 3px;
@@ -151,26 +211,26 @@ main {
     flex: 1;
 }
 
-h1{
+h1 {
     margin: 5px;
 }
 
-h2{
+h2 {
     margin: 5px;
 }
 
-h3{
+h3 {
     margin: 5px;
 }
 
-p{
+p {
     margin: 5px;
 }
 
-form > p{
+form > p {
     margin: 0px;
 }
 
-form{
+form {
     margin: 5px;
 }
