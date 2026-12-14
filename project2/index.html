@@ -96,17 +96,54 @@
 
     <script>
         // need search bar, consider button
-        const themeButton = document.getElementById("theme-button");
-        const saveEntryButton = document.getElementById("save-entry-button");
-        const createEntryButton = document.getElementById("create-entry-button");
+        
 
+        // Sends user to new_entry.html to created advanced entry
+        const createEntryButton = document.getElementById("create-entry-button");
         createEntryButton.addEventListener("click", async () => {
             window.location.href = "new_entry.html";
         });
 
-        // need theme button function, use drop-down menu
 
-        // need save entry button function
+        // Save entry button function
+
+        const entryTextarea = document.getElementById("new-entry");
+        const saveButton = document.getElementById("save-entry-button");
+
+        saveButton.addEventListener("click", async () => {
+        const user = auth.currentUser;
+        const content = entryTextarea.value.trim();
+
+        if (!user) {
+            alert("You must be logged in to save an entry.");
+            return;
+        }
+        if (!content) {
+            alert("Please write something before saving.");
+            return;
+        }
+
+        const today = new Date();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+        const year = today.getFullYear();
+        const autoTitle = `Journal Entry ${month}/${day}/${year}`;
+
+        try {
+            await db.collection("entries").add({
+            userId: user.uid,
+            type: "basic",
+            title: autoTitle,
+            content: content,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            entryTextarea.value = "";
+            alert("Entry saved!");
+        } catch (error) {
+            console.error("Error saving entry:", error);
+        }
+        });
 
         // need previous entry DOM manipulation
     </script>
