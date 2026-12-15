@@ -34,7 +34,31 @@
     </header>
 
     <main>
-
+        <h3>
+            Create New Advanced Entry:
+        </h3>
+        <div id="advanced-entry-header">
+            <div id="title-holder">
+                <p>Title:</p>
+                <textarea id="custom-title" class="main-textbox"></textarea>
+            </div>
+            <div id="rating-holder">
+                <label for="rating">Day Rating:</label>
+                <input type="range" id="rating" name="rating" min="1" max="5" value="3" list="tickmarks">
+                <datalist id="tickmarks">
+                    <option value="1" label="1"></option>
+                    <option value="2" label="2"></option>
+                    <option value="3" label="3"></option>
+                    <option value="4" label="4"></option>
+                    <option value="5" label="5"></option>
+                </datalist>
+            </div>
+            <button id="emotion-tag" class="entry-button">Add Emotion Tag</button>
+        </div>
+        <div class="entry-box">
+            <textarea id="new-entry" class="main-textbox"></textarea>
+            <button type="button" id="save-entry-button" class="entry-button">Save Entry</button>
+        </div>
     </main>
 
     <footer>
