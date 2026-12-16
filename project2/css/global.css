@@ -305,6 +305,10 @@ ul {
     cursor: pointer;
 }
 
+#prev-entries > button:hover {
+    transform: scale(1.05);
+}
+
 .date {
     position: absolute;
     top: 3px;
