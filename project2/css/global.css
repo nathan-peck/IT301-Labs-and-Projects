@@ -245,7 +245,8 @@ ul {
 
 .title-display {
     position: absolute;
-    bottom: -18px;
+    bottom: 0;
+    transform: translateY(100%);
     left: 0;
     margin: 0;
 }
