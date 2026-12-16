@@ -15,6 +15,7 @@
 <body>
     <header>
         <nav>
+            <button id="login-button" class="entry-button">Login</button>
             <div id="search-wrapper">
                 <input type="text" id="search" placeholder="Search" autocomplete="off">
                 <div id="search-results"></div>
@@ -99,6 +100,12 @@
         const createEntryButton = document.getElementById("create-entry-button");
         createEntryButton.addEventListener("click", () => {
         window.location.href = "new_entry.html";
+        });
+
+        //
+        const loginButton = document.getElementById("login-button");
+        loginButton.addEventListener("click", () => {
+        window.location.href = "login.html";
         });
 
         // DOM references

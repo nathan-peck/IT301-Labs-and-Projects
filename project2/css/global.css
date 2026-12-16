@@ -77,6 +77,7 @@ nav {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    padding-right: 105px;
 }
 
 #home-button {
@@ -84,10 +85,15 @@ nav {
     min-height: 30px;
 }
 
+#login-button {
+    margin: 0px 5px 0px 5px;
+    min-height: 30px;
+}
+
 #search-wrapper {
     position: relative;
     display: inline-block;
-    margin: 0 auto;
+    margin: 0 auto 0 auto;
 }
 
 #search {
@@ -160,6 +166,7 @@ input::placeholder {
 }
 
 #theme-button {
+    width: 105px;
     min-height: 30px;
     padding: 5px;
 }
@@ -226,7 +233,7 @@ input::placeholder {
     display: block;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 590px) {
     .theme-dropdown {
     position: static;
     margin-left: 8px;
