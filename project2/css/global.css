@@ -224,14 +224,16 @@ ul {
     margin: 30px 5px 5px 5px;
 }
 
-#prev-entries > article {
-    flex-direction: row;
+#prev-entries > button {
     min-width: 125px;
     aspect-ratio: 1 / 1.294;
     background-color: var(--card-color);
     border-radius: 5px;
     border: 1px solid var(--border-color);
     position: relative;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
 }
 
 .date {

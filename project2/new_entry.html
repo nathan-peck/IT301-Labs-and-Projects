@@ -90,8 +90,8 @@
     <script>
         // Home button functionality
         const homeButton = document.getElementById("home-button");
-        homeButton.addEventListener("click", async () => {
-            window.location.href = "index.html";
+        homeButton.addEventListener("click", () => {
+        window.location.href = "index.html";
         });
 
         // Emotion tag dropdown menu functionality
@@ -100,7 +100,7 @@
         let selectedTag = null;
 
         tagBtn.addEventListener("click", (event) => {
-        event.stopPropagation(); 
+        event.stopPropagation();
         tagMenu.classList.toggle("show");
         });
 
@@ -111,7 +111,6 @@
         });
 
         // Capture the selected emotion tag from the dropdown buttons
-
         const tagOptions = tagMenu.querySelectorAll("button");
 
         tagOptions.forEach((button) => {
@@ -122,18 +121,44 @@
         });
         });
 
-        // Entry functionality
-
+        // Entry references & URL ID check
         const titleTextarea = document.getElementById("custom-title");
         const ratingInput = document.getElementById("rating");
         const entryTextarea = document.getElementById("advanced-entry");
         const saveButton = document.getElementById("save-entry-button");
 
+        const params = new URLSearchParams(window.location.search);
+        let currentEntryId = params.get("id");
+
+        // Pre-fill fields if opening an existing advanced entry (?id=...)
+        auth.onAuthStateChanged(async (user) => {
+        if (!user || !currentEntryId) return;
+
+        try {
+            const doc = await db.collection("entries").doc(currentEntryId).get();
+            if (doc.exists && doc.data().userId === user.uid) {
+            const data = doc.data();
+
+            titleTextarea.value = data.title || "";
+            entryTextarea.value = data.content || "";
+            ratingInput.value = data.rating || 3;
+
+            if (data.emotionTag) {
+                selectedTag = data.emotionTag;
+                tagBtn.textContent = `Tag: ${data.emotionTag}`;
+            }
+            }
+        } catch (error) {
+            console.error("Error loading advanced entry:", error);
+        }
+        });
+
+        // Save button: update existing entry if currentEntryId exists, otherwise create new
         saveButton.addEventListener("click", async () => {
         const user = auth.currentUser;
         const title = titleTextarea.value.trim();
         const content = entryTextarea.value.trim();
-        const rating = Number(ratingInput.value); // Convert slider string ("1"–"5") to a number
+        const rating = Number(ratingInput.value);
 
         // Validate login and required text fields
         if (!user) {
@@ -150,24 +175,39 @@
         }
 
         try {
-            await db.collection("entries").add({
-            userId: user.uid,
-            type: "advanced",
-            title: title,
-            rating: rating,
-            emotionTag: selectedTag, // Saves the string (e.g., "Happy") or null if skipped
-            content: content,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            if (currentEntryId) {
+            // Overwrite the existing entry
+            await db.collection("entries").doc(currentEntryId).update({
+                title: title,
+                rating: rating,
+                emotionTag: selectedTag,
+                content: content
             });
 
-            // Reset the form back to defaults after saving
+            currentEntryId = null;
+            window.history.replaceState({}, "", "new_entry.html");
+            alert("Advanced entry updated!");
+            } else {
+            // Create a brand-new advanced entry
+            await db.collection("entries").add({
+                userId: user.uid,
+                type: "advanced",
+                title: title,
+                rating: rating,
+                emotionTag: selectedTag,
+                content: content,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            alert("Advanced entry saved!");
+            }
+
+            // Reset the form back to defaults after saving/updating
             titleTextarea.value = "";
             entryTextarea.value = "";
             ratingInput.value = "3";
             selectedTag = null;
             tagBtn.textContent = "Add Emotion Tag";
-
-            alert("Advanced entry saved!");
         } catch (error) {
             console.error("Error saving advanced entry:", error);
         }

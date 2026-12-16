@@ -69,14 +69,7 @@
         <p>
             View or Edit Previous Entries:
         </p>
-        <div id="prev-entries">
-            <article>
-                <p class="date">12/3/2026</p>
-                <p class="title-display">Title</p>
-            </article>
-            <article></article>
-            <article></article>
-        </div>
+        <div id="prev-entries"></div>
     </main>
 
     <footer>
@@ -99,18 +92,84 @@
         // need search bar, consider button
         
 
-        // Sends user to new_entry.html to created advanced entry
+        // Sends user to new_entry.html to create an advanced entry
         const createEntryButton = document.getElementById("create-entry-button");
-        createEntryButton.addEventListener("click", async () => {
-            window.location.href = "new_entry.html";
+        createEntryButton.addEventListener("click", () => {
+        window.location.href = "new_entry.html";
         });
 
-
-        // Save entry button function
-
-        const entryTextarea = document.getElementById("new-entry");
+        // DOM references
+        const prevEntriesContainer = document.getElementById("prev-entries");
+        const entryTextarea = document.getElementById("basic-entry"); // Ensure this matches your HTML textarea id
         const saveButton = document.getElementById("save-entry-button");
 
+        // Read ?id=... from the URL if the user clicked an existing entry
+        const params = new URLSearchParams(window.location.search);
+        let currentEntryId = params.get("id");
+
+        // Helper function to load and render the 5 most recent entries
+        async function loadRecentEntries(user) {
+        const snapshot = await db
+            .collection("entries")
+            .where("userId", "==", user.uid)
+            .orderBy("createdAt", "desc")
+            .limit(5)
+            .get();
+
+        prevEntriesContainer.innerHTML = "";
+
+        snapshot.forEach((doc) => {
+            const entry = doc.data();
+            const entryId = doc.id;
+
+            const dateObj = entry.createdAt ? entry.createdAt.toDate() : new Date();
+            const formattedDate = `${dateObj.getMonth() + 1}/${dateObj.getDate()}/${dateObj.getFullYear()}`;
+
+            const rawTitle = entry.title || "Untitled";
+            const displayTitle = rawTitle.length > 25 ? rawTitle.slice(0, 25) + "..." : rawTitle;
+
+            const entryBtn = document.createElement("button");
+            entryBtn.type = "button";
+
+            const dateP = document.createElement("p");
+            dateP.className = "date";
+            dateP.textContent = formattedDate;
+
+            const titleP = document.createElement("p");
+            titleP.className = "title-display";
+            titleP.textContent = displayTitle;
+
+            entryBtn.appendChild(dateP);
+            entryBtn.appendChild(titleP);
+
+            entryBtn.addEventListener("click", () => {
+            const targetPage = entry.type === "advanced" ? "new_entry.html" : "index.html";
+            window.location.href = `${targetPage}?id=${entryId}`;
+            });
+
+            prevEntriesContainer.appendChild(entryBtn);
+        });
+        }
+
+        // 1. On page load: render recent entries AND pre-fill textarea if ?id= is present
+        auth.onAuthStateChanged(async (user) => {
+        if (!user) return;
+
+        try {
+            await loadRecentEntries(user);
+
+            if (currentEntryId) {
+            const doc = await db.collection("entries").doc(currentEntryId).get();
+            if (doc.exists && doc.data().userId === user.uid) {
+                entryTextarea.value = doc.data().content || "";
+            }
+            }
+        } catch (error) {
+            console.error("Error initializing index page:", error);
+        }
+        });
+
+        // 2. Single Save button listener: updates if currentEntryId exists, otherwise creates new
         saveButton.addEventListener("click", async () => {
         const user = auth.currentUser;
         const content = entryTextarea.value.trim();
@@ -124,29 +183,40 @@
             return;
         }
 
-        const today = new Date();
-        const month = String(today.getMonth() + 1).padStart(2, "0");
-        const day = String(today.getDate()).padStart(2, "0");
-        const year = today.getFullYear();
-        const autoTitle = `Journal Entry ${month}/${day}/${year}`;
-
         try {
-            await db.collection("entries").add({
-            userId: user.uid,
-            type: "basic",
-            title: autoTitle,
-            content: content,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            if (currentEntryId) {
+            await db.collection("entries").doc(currentEntryId).update({
+                content: content
             });
 
-            entryTextarea.value = "";
+            currentEntryId = null;
+            window.history.replaceState({}, "", "index.html");
+            alert("Entry updated!");
+            } else {
+            const today = new Date();
+            const month = String(today.getMonth() + 1).padStart(2, "0");
+            const day = String(today.getDate()).padStart(2, "0");
+            const year = today.getFullYear();
+            const autoTitle = `Journal Entry ${month}/${day}/${year}`;
+
+            await db.collection("entries").add({
+                userId: user.uid,
+                type: "basic",
+                title: autoTitle,
+                content: content,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
             alert("Entry saved!");
+            }
+
+            entryTextarea.value = "";
+            await loadRecentEntries(user);
         } catch (error) {
             console.error("Error saving entry:", error);
         }
         });
 
-        // need previous entry DOM manipulation
     </script>
 
 </body>
