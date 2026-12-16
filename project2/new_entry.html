@@ -16,6 +16,7 @@
 <body>
     <header>
         <nav>
+            <button id="home-button" class="entry-button">Home</button>
             <div class="theme-dropdown">
                 <button type="button" id="theme-button" class="entry-button">
                     Change Theme
@@ -87,6 +88,12 @@
     <!-- Custom global Javascript -->
 
     <script>
+        // Home Button
+        const homeButton = document.getElementById("home-button");
+        homeButton.addEventListener("click", async () => {
+            window.location.href = "index.html";
+        });
+
         // Emotion tag dropdown menu functionality
         const tagBtn = document.getElementById("emotion-tag");
         const tagMenu = document.getElementById("emotion-tag-menu");
