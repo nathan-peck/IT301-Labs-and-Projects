@@ -87,9 +87,10 @@
     <!-- Custom global Javascript -->
 
     <script>
-        // Emotion tag functionality
+        // Emotion tag dropdown menu functionality
         const tagBtn = document.getElementById("emotion-tag");
         const tagMenu = document.getElementById("emotion-tag-menu");
+        let selectedTag = null;
 
         tagBtn.addEventListener("click", (event) => {
         event.stopPropagation(); 
@@ -102,7 +103,68 @@
         }
         });
 
-        // Add entry functionality
+        // Capture the selected emotion tag from the dropdown buttons
+
+        const tagOptions = tagMenu.querySelectorAll("button");
+
+        tagOptions.forEach((button) => {
+        button.addEventListener("click", () => {
+            selectedTag = button.textContent.trim();
+            tagBtn.textContent = `Tag: ${selectedTag}`;
+            tagMenu.classList.remove("show");
+        });
+        });
+
+        // Entry functionality
+
+        const titleTextarea = document.getElementById("custom-title");
+        const ratingInput = document.getElementById("rating");
+        const entryTextarea = document.getElementById("advanced-entry");
+        const saveButton = document.getElementById("save-entry-button");
+
+        saveButton.addEventListener("click", async () => {
+        const user = auth.currentUser;
+        const title = titleTextarea.value.trim();
+        const content = entryTextarea.value.trim();
+        const rating = Number(ratingInput.value); // Convert slider string ("1"–"5") to a number
+
+        // Validate login and required text fields
+        if (!user) {
+            alert("You must be logged in to save an entry.");
+            return;
+        }
+        if (!title) {
+            alert("Please enter a title before saving.");
+            return;
+        }
+        if (!content) {
+            alert("Please write your journal entry before saving.");
+            return;
+        }
+
+        try {
+            await db.collection("entries").add({
+            userId: user.uid,
+            type: "advanced",
+            title: title,
+            rating: rating,
+            emotionTag: selectedTag, // Saves the string (e.g., "Happy") or null if skipped
+            content: content,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            // Reset the form back to defaults after saving
+            titleTextarea.value = "";
+            entryTextarea.value = "";
+            ratingInput.value = "3";
+            selectedTag = null;
+            tagBtn.textContent = "Add Emotion Tag";
+
+            alert("Advanced entry saved!");
+        } catch (error) {
+            console.error("Error saving advanced entry:", error);
+        }
+        });
     </script>
 </body>
 </html>
