@@ -61,11 +61,6 @@ input::placeholder {
     padding-left: 2px;
 }
 
-.theme-dropdown {
-    position: relative;
-    display: inline-block;
-}
-
 #theme-button {
     min-height: 30px;
     padding: 5px;
@@ -74,6 +69,11 @@ input::placeholder {
 .theme-dropdown {
     position: absolute;
     right: 7px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
 }
 
 .dropdown-content {
@@ -153,78 +153,7 @@ button {
     gap: 5px;
 }
 
-#advanced-entry-header {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    align-items: center;
-}
-
-#title-holder {
-    flex: 1;
-}
-
-#custom-title {
-    margin: 0px 5px 0px 5px;
-    min-width: 200px;
-}
-
-#rating-holder {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-#rating {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    min-height: 35px;
-    background-color: var(--card-color);
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
-    outline: none;
-    -webkit-transition: .2s;
-    transition: opacity .2s;
-}
-
-#rating::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 10px;
-    height: 30px;
-    border-radius: 25px;
-    background: var(--text-color);
-    cursor: pointer;
-}
-
-input[type="range"] {
-  width: 100%;
-  margin: 0;
-}
-
-datalist {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 6px;
-}
-
-option {
-  padding: 0;
-  width: 16px;
-  text-align: center;
-  font-size: 14px;
-}
-
 #basic-entry {
-    width: 100%;
-    min-height: 50px;
-    resize: vertical;
-}
-
-#advanced-entry {
     width: 100%;
     min-height: 50px;
     resize: vertical;
