@@ -11,6 +11,7 @@
         }
     </script>
     <link rel="stylesheet" href="css\global.css">
+    <link rel="stylesheet" href="css\new_entry.css">
 </head>
 <body>
     <header>
@@ -39,7 +40,7 @@
         </h3>
         <div id="advanced-entry-header">
             <div id="title-holder">
-                <p>Title:</p>
+                <p id="advanced-title">Title:</p>
                 <textarea id="custom-title" class="main-textbox"></textarea>
             </div>
             <div id="rating-holder">
@@ -53,10 +54,18 @@
                     <option value="5" label="5"></option>
                 </datalist>
             </div>
-            <button id="emotion-tag" class="entry-button">Add Emotion Tag</button>
+            <div id="emotion-tag-dropdown" class="dropdown">
+                <button type="button" id="emotion-tag" class="entry-button">Add Emotion Tag</button>
+                <div id="emotion-tag-menu" class="dropdown-content">
+                    <button type="button" id="happy">Happy</button>
+                    <button type="button" id="sad">Sad</button>
+                    <button type="button" id="angry">Angry</button>
+                    <button type="button" id="exciting">Exciting</button>
+                </div>
+            </div>
         </div>
         <div class="entry-box">
-            <textarea id="new-entry" class="main-textbox"></textarea>
+            <textarea id="advanced-entry" class="main-textbox"></textarea>
             <button type="button" id="save-entry-button" class="entry-button">Save Entry</button>
         </div>
     </main>
@@ -78,7 +87,22 @@
     <!-- Custom global Javascript -->
 
     <script>
-        //Functionality
+        // Emotion tag functionality
+        const tagBtn = document.getElementById("emotion-tag");
+        const tagMenu = document.getElementById("emotion-tag-menu");
+
+        tagBtn.addEventListener("click", (event) => {
+        event.stopPropagation(); 
+        tagMenu.classList.toggle("show");
+        });
+
+        window.addEventListener("click", () => {
+        if (tagMenu.classList.contains("show")) {
+            tagMenu.classList.remove("show");
+        }
+        });
+
+        // Add entry functionality
     </script>
 </body>
 </html>
