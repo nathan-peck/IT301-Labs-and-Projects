@@ -15,7 +15,10 @@
 <body>
     <header>
         <nav>
-            <input type="text" id="search" placeholder="Search">
+            <div id="search-wrapper">
+                <input type="text" id="search" placeholder="Search" autocomplete="off">
+                <div id="search-results"></div>
+            </div>
             <div class="theme-dropdown">
                 <button type="button" id="theme-button" class="entry-button">
                     Change Theme
@@ -100,40 +103,61 @@
 
         // DOM references
         const prevEntriesContainer = document.getElementById("prev-entries");
-        const entryTextarea = document.getElementById("basic-entry"); // Ensure this matches your HTML textarea id
+        const entryTextarea = document.getElementById("basic-entry");
         const saveButton = document.getElementById("save-entry-button");
+        const searchInput = document.getElementById("search");
+        const searchResults = document.getElementById("search-results");
 
         // Read ?id=... from the URL if the user clicked an existing entry
         const params = new URLSearchParams(window.location.search);
         let currentEntryId = params.get("id");
 
-        // Helper function to load and render the 5 most recent entries
+        // Stores all entries for instant local searching
+        let allUserEntries = [];
+
+        // Helper function to fetch all entries (for search) and render the 5 most recent
         async function loadRecentEntries(user) {
         const snapshot = await db
             .collection("entries")
             .where("userId", "==", user.uid)
             .orderBy("createdAt", "desc")
-            .limit(5)
             .get();
 
-        prevEntriesContainer.innerHTML = "";
+        allUserEntries = [];
 
         snapshot.forEach((doc) => {
-            const entry = doc.data();
-            const entryId = doc.id;
+            const data = doc.data();
+            const dateObj = data.createdAt ? data.createdAt.toDate() : new Date();
 
-            const dateObj = entry.createdAt ? entry.createdAt.toDate() : new Date();
-            const formattedDate = `${dateObj.getMonth() + 1}/${dateObj.getDate()}/${dateObj.getFullYear()}`;
+            const month = dateObj.getMonth() + 1;
+            const day = dateObj.getDate();
+            const year = dateObj.getFullYear();
+            const shortDate = `${month}/${day}/${year}`;
+            const paddedDate = `${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}/${year}`;
 
-            const rawTitle = entry.title || "Untitled";
-            const displayTitle = rawTitle.length > 25 ? rawTitle.slice(0, 25) + "..." : rawTitle;
+            allUserEntries.push({
+            id: doc.id,
+            type: data.type || "basic",
+            title: data.title || "Untitled",
+            content: data.content || "",
+            emotionTag: data.emotionTag || "",
+            shortDate: shortDate,
+            paddedDate: paddedDate
+            });
+        });
+
+        // Render only the 5 most recent entries into #prev-entries
+        prevEntriesContainer.innerHTML = "";
+
+        allUserEntries.slice(0, 5).forEach((entry) => {
+            const displayTitle = entry.title.length > 25 ? entry.title.slice(0, 25) + "..." : entry.title;
 
             const entryBtn = document.createElement("button");
             entryBtn.type = "button";
 
             const dateP = document.createElement("p");
             dateP.className = "date";
-            dateP.textContent = formattedDate;
+            dateP.textContent = entry.shortDate;
 
             const titleP = document.createElement("p");
             titleP.className = "title-display";
@@ -144,7 +168,7 @@
 
             entryBtn.addEventListener("click", () => {
             const targetPage = entry.type === "advanced" ? "new_entry.html" : "index.html";
-            window.location.href = `${targetPage}?id=${entryId}`;
+            window.location.href = `${targetPage}?id=${entry.id}`;
             });
 
             prevEntriesContainer.appendChild(entryBtn);
@@ -214,6 +238,79 @@
             await loadRecentEntries(user);
         } catch (error) {
             console.error("Error saving entry:", error);
+        }
+        });
+
+        // 3. Live search filtering & priority ranking
+        searchInput.addEventListener("input", () => {
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (!query) {
+            searchResults.innerHTML = "";
+            searchResults.classList.remove("show");
+            return;
+        }
+
+        const matches = allUserEntries
+            .map((entry) => {
+            const titleMatch = entry.title.toLowerCase().includes(query);
+            const dateMatch = entry.shortDate.includes(query) || entry.paddedDate.includes(query);
+            const tagMatch = entry.emotionTag.toLowerCase().includes(query);
+            const contentMatch = entry.content.toLowerCase().includes(query);
+
+            let score = 0;
+            if (titleMatch || dateMatch || tagMatch) {
+                score = 2;
+            } else if (contentMatch) {
+                score = 1;
+            }
+
+            return { entry, score };
+            })
+            .filter((item) => item.score > 0)
+            .sort((a, b) => b.score - a.score);
+
+        searchResults.innerHTML = "";
+
+        if (matches.length === 0) {
+            const emptyMsg = document.createElement("p");
+            emptyMsg.className = "search-empty";
+            emptyMsg.textContent = "No matching entries";
+            searchResults.appendChild(emptyMsg);
+        } else {
+            matches.forEach(({ entry }) => {
+            const itemBtn = document.createElement("button");
+            itemBtn.type = "button";
+            itemBtn.className = "search-item";
+
+            const titleSpan = document.createElement("span");
+            titleSpan.textContent = entry.title.length > 25 ? entry.title.slice(0, 25) + "..." : entry.title;
+
+            const metaSpan = document.createElement("span");
+            metaSpan.className = "search-meta";
+            metaSpan.textContent = entry.emotionTag
+                ? `${entry.emotionTag} · ${entry.shortDate}`
+                : entry.shortDate;
+
+            itemBtn.appendChild(titleSpan);
+            itemBtn.appendChild(metaSpan);
+
+            itemBtn.addEventListener("click", () => {
+                const targetPage = entry.type === "advanced" ? "new_entry.html" : "index.html";
+                window.location.href = `${targetPage}?id=${entry.id}`;
+            });
+
+            searchResults.appendChild(itemBtn);
+            });
+        }
+
+        searchResults.classList.add("show");
+        });
+
+        // Close search dropdown when clicking outside #search-wrapper
+        document.addEventListener("click", (event) => {
+        if (!event.target.closest("#search-wrapper")) {
+            searchResults.classList.remove("show");
         }
         });
 
