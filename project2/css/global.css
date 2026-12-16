@@ -153,14 +153,6 @@ button {
     gap: 5px;
 }
 
-.main-textbox {
-    background-color: var(--card-color);
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
-    font-family: inherit;
-    resize: none;
-}
-
 #advanced-entry-header {
     width: 100%;
     display: flex;
@@ -226,11 +218,25 @@ option {
   font-size: 14px;
 }
 
-#new-entry {
+#basic-entry {
     width: 100%;
     min-height: 50px;
-    color: var(--text-color);
     resize: vertical;
+}
+
+#advanced-entry {
+    width: 100%;
+    min-height: 50px;
+    resize: vertical;
+}
+
+.main-textbox {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 5px;
+    font-family: inherit;
+    resize: none;
 }
 
 .entry-button {
